@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Lynx | Listening - Week 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #221f1c;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 48px 72px 56px;
+    }
+
+    .slide-quiz, .slide-skill { padding: 28px 52px 32px; user-select: text; }
+
+    .slide-image {
+      background: #ffffff;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .theory-content, .quiz-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pill-title {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 12px 44px;
+      border-radius: 26px;
+      font-size: 64px;
+      font-weight: 800;
+      color: #3c3c3c;
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .pill-subtitle {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px 34px;
+      border-radius: 20px;
+      font-size: 34px;
+      font-weight: 600;
+      font-style: italic;
+      color: #4a4a4a;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .pill-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #e6dfd5;
+      border-radius: 24px;
+      padding: 32px 42px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 36px;
+      font-size: 30px;
+      line-height: 1.55;
+      color: #3f3f3f;
+    }
+    .bullet-list li { margin-bottom: 16px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+      flex: 1;
+      margin-top: 24px;
+    }
+
+    .pdf-visual {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .cover-photo-wrap {
+      position: relative;
+      margin: 22px auto 0;
+      width: 1520px;
+      height: 620px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+    .cover-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .cover-prompt-bar {
+      position: relative;
+      z-index: 2;
+      margin: -54px auto 0;
+      width: 1520px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid #e6dfd5;
+      border-radius: 22px;
+      padding: 20px 40px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.45;
+      color: #3f3f3f;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Quiz & Skill Layout */
+    .qz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+
+    .qz-topbar-left, .qz-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qz-badge {
+      background: rgba(255,255,255,0.96);
+      border: 1.5px solid var(--qz-border);
+      color: var(--ink);
+      padding: 8px 18px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .qz-type-badge {
+      background: var(--qz-sage);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .qz-title-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qz-nav-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--qz-border);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .qz-title-pill {
+      background: rgba(255,255,255,0.96);
+      border: 1.5px solid var(--qz-border);
+      padding: 8px 28px;
+      border-radius: 16px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .qz-hover-toggle {
+      background: #fff;
+      border: 1.5px solid var(--qz-border);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qz-hover-toggle.is-on { background: #fef3c7; border-color: #d97706; color: #78350f; }
+
+    .qz-score-pill {
+      background: #fdf6ec;
+      border: 1.5px solid #e2b887;
+      padding: 8px 20px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #7c3f14;
+    }
+
+    .qz-main {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 24px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96);
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+
+    .qz-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 14px 20px;
+      background: #faf5ee;
+      border-bottom: 1.5px solid #ece3d7;
+      flex-wrap: wrap;
+    }
+
+    .qz-tab {
+      background: #fff;
+      border: 1.5px solid #ddd3c7;
+      color: var(--ink-muted);
+      padding: 8px 20px;
+      border-radius: 22px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+
+    .qz-audio-dock {
+      padding: 12px 20px;
+      background: #f5ede2;
+      border-bottom: 1.5px solid #e5d8c8;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qz-audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .qz-audio-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: #5c3a1e;
+      white-space: nowrap;
+    }
+
+    .qz-audio-row audio {
+      flex: 1;
+      height: 40px;
+      outline: none;
+    }
+
+    .qz-pane-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      font-size: 21px;
+      line-height: 1.65;
+      color: #3a3a3a;
+      flex: 1;
+    }
+    .qz-pane-body h4 { font-size: 24px; font-weight: 800; color: #2c2c2c; margin-bottom: 12px; }
+    .qz-pane-body .tip-line { font-style: italic; font-size: 18px; color: #7c5c40; margin-bottom: 16px; }
+    .qz-pane-body p { margin-bottom: 14px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+
+    .transcript-turn { margin: 0 0 12px 0; line-height: 1.65; }
+    .transcript-turn .spk { font-weight: 800; color: #24363a; margin-right: 6px; }
+
+    .glossary-item { padding: 10px 10px; border-bottom: 1px solid #efe8de; font-size: 19px; }
+    .glossary-item b { color: #9a4718; }
+
+    .vocab-hover { display: inline-block; cursor: help; }
+    .vocab-hover strong { border-bottom: 2px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-vocab-off .vocab-hover { cursor: text; }
+    body.hover-vocab-off .vocab-hover strong { border-bottom: none; background: transparent; color: inherit; padding: 0; }
+
+    .vocab-tooltip {
+      position: fixed;
+      z-index: 300;
+      background: #2f2a24;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s, transform 0.14s;
+      max-width: 360px;
+      line-height: 1.4;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    .qz-right-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .qz-question-box {
+      background: rgba(255,255,255,0.97);
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 20px 26px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    .qz-q-counter {
+      display: inline-block;
+      background: #f4dcc0;
+      color: #6b3b14;
+      padding: 4px 16px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .qz-q-step { font-size: 19px; font-weight: 700; color: #6b5e52; margin-bottom: 6px; }
+    .qz-q-text { font-size: 25px; font-weight: 800; color: #2f2f2f; line-height: 1.4; }
+
+    .qz-answer-area {
+      flex: 1;
+      background: rgba(255,255,255,0.96);
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    .qz-options-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .qz-opt-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: 2px solid #d8cfc4;
+      border-radius: 16px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #343434;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: rgba(60,60,60,0.12);
+      color: #2f2f2f;
+      font-size: 17px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #faf6f0;
+      border: 1.5px solid #e7dfd4;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 19px;
+    }
+
+    .drop-slot {
+      min-width: 280px;
+      min-height: 48px;
+      border: 2px dashed #b9aa99;
+      border-radius: 12px;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #8a7968;
+      cursor: pointer;
+    }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      padding: 16px;
+      background: #faf5ee;
+      border: 1.5px solid #e7dfd4;
+      border-radius: 16px;
+    }
+
+    .word-chip {
+      background: #fff;
+      color: #343434;
+      border: 1.5px solid #c9b9a6;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: grab;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c97b4b; background: #fef3c7; }
+
+    .inline-fill-box {
+      background: #faf6f0;
+      border: 2px solid #e2d8cb;
+      border-radius: 18px;
+      padding: 24px 28px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.9;
+      color: #2f2f2f;
+    }
+
+    .inline-blank-input {
+      display: inline-block;
+      min-width: 170px;
+      max-width: 320px;
+      padding: 4px 14px;
+      margin: 0 6px;
+      border: none;
+      border-bottom: 3px solid #9a5228;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      color: #262626;
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Skill Practice Form */
+    .skill-form-card {
+      flex: 1;
+      background: rgba(255,255,255,0.97);
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 26px 32px;
+      overflow-y: auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-form-card h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #24363a;
+    }
+
+    .skill-form-note {
+      font-size: 19px;
+      font-style: italic;
+      color: #7c5c40;
+      margin-bottom: 6px;
+    }
+
+    .skill-form-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 21px;
+      line-height: 1.7;
+    }
+
+    .skill-form-row {
+      padding: 8px 14px;
+      background: #faf6f0;
+      border: 1.5px solid #ebe2d7;
+      border-radius: 12px;
+    }
+
+    .skill-form-row .inline-blank-input {
+      font-size: 20px;
+      min-width: 190px;
+      padding: 2px 10px;
+    }
+
+    .skill-subhead {
+      font-weight: 800;
+      color: #24363a;
+      margin-top: 6px;
+      font-size: 21px;
+    }
+
+    .qz-feedback {
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 800;
+      display: none;
+    }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 1.5px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 1.5px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .qz-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+      margin-top: 14px;
+      gap: 14px;
+    }
+
+    .qz-btn-action {
+      background: #3c3c3c;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 24px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 1.5px solid #cbbba8; }
+    .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Wayground Full-Width Docked Footer */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .deck-nav button {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .deck-nav select {
+      background: #3f3b36;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    #slideCounter { min-width: 78px; text-align: center; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 200; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 980px; max-width: 92vw; max-height: 86vh; background: #fff; border-radius: 20px; padding: 30px 36px; overflow-y: auto; color: #27272a; }
+    .modal-card h2 { font-size: 26px; margin-bottom: 12px; }
+    .modal-card h3 { font-size: 20px; margin: 18px 0 8px; color: #9a4718; }
+    .modal-card p, .modal-card li { font-size: 17px; line-height: 1.65; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport" id="deckViewport">
+    <div class="slide-stage" id="stage">
+
+      <!-- SLIDE 1: COVER (CANVA PNG) -->
+      <section class="slide slide-image active" data-title="1. Cover">
+        <img src="assets/lynx-wk1-slides/slide-01.png" alt="Aiden's English Hub - Lynx | Week 1 - Great places to be (L&S)" />
+      </section>
+
+      <!-- SLIDE 2: WELCOME (CANVA PNG) -->
+      <section class="slide slide-image" data-title="2. Welcome to L&S Session">
+        <img src="assets/lynx-wk1-slides/slide-02.png" alt="Welcome to L&S Session" />
+      </section>
+
+      <!-- SLIDE 3: TEACHER INTRO (CANVA PNG) -->
+      <section class="slide slide-image" data-title="3. Meet Your Teacher">
+        <img src="assets/lynx-wk1-slides/slide-03.png" alt="Let's get to know each other - Teacher" />
+      </section>
+
+      <!-- SLIDE 4: STUDENT INTRO (CANVA PNG) -->
+      <section class="slide slide-image" data-title="4. Student Introductions">
+        <img src="assets/lynx-wk1-slides/slide-04.png" alt="Let's get to know each other - Students" />
+      </section>
+
+      <!-- SLIDE 5: CLASS RULES (CANVA PNG) -->
+      <section class="slide slide-image" data-title="5. Class Rules & Regulations">
+        <img src="assets/lynx-wk1-slides/slide-05.png" alt="Class rules, regulations and things you should keep in mind" />
+      </section>
+
+      <!-- SLIDE 6: Q&A (CANVA PNG) -->
+      <section class="slide slide-image" data-title="6. Any Further Question?">
+        <img src="assets/lynx-wk1-slides/slide-06.png" alt="Any further question?" />
+      </section>
+
+      <!-- SLIDE 7: VOCAB INTRO (CANVA PNG) -->
+      <section class="slide slide-image" data-title="7. Vocab: Places, City & History">
+        <img src="assets/lynx-wk1-slides/slide-07.png" alt="Vocabulary: Places, City, and History" />
+      </section>
+
+      <!-- SLIDE 8: QUIZ 1 (B1-B2 VOCAB) -->
+      <section class="slide slide-paper slide-quiz" data-title="8. Quiz: B1-B2 Vocabulary" data-quiz-id="vocabListening"></section>
+
+      <!-- SLIDE 9: CONFUSING NUMBERS & LETTERS (CANVA PNG) -->
+      <section class="slide slide-image" data-title="9. Listening: Confusing Numbers & Letters">
+        <img src="assets/lynx-wk1-slides/slide-08.png" alt="Listening: Confusing numbers, letters" />
+      </section>
+
+      <!-- SLIDE 10: QUIZ 2 (AUDIO WARMUP TRACK 1 & 2) -->
+      <section class="slide slide-paper slide-quiz" data-title="10. Warm-up: Spelling & Numbers (Track 1-2)" data-quiz-id="audioWarmup"></section>
+
+      <!-- SLIDE 11: DUBAI PALM TASK INTRO (CANVA PNG) -->
+      <section class="slide slide-image" data-title="11. Listening: Dubai Palm Apartments">
+        <img src="assets/lynx-wk1-slides/slide-09.png" alt="Listening: Dubai Palm Apartments" />
+      </section>
+
+      <!-- SLIDE 12: DUBAI PALM DEMO (CANVA PNG) -->
+      <section class="slide slide-image" data-title="12. Listening: Dubai Palm Demo (Q1-2)">
+        <img src="assets/lynx-wk1-slides/slide-10.png" alt="Listening: Dubai Palm Apartments - Demo" />
+      </section>
+
+      <!-- SLIDE 13: QUIZ 3 (CCQs - DUBAI PALM APARTMENTS) -->
+      <section class="slide slide-paper slide-quiz" data-title="13. CCQ: Dubai Palm Apartments" data-quiz-id="dubaiPalmCCQ"></section>
+
+      <!-- SLIDE 14: SKILL PRACTICE (DUBAI PALM APARTMENTS FORM COMPLETION) -->
+      <section class="slide slide-paper slide-skill" data-title="14. Practice: Dubai Palm (Track 3)" data-skill-id="dubaiPalmSkill"></section>
+
+      <!-- SLIDE 15: FORM COMPLETION REFLECTION (CANVA PNG) -->
+      <section class="slide slide-image" data-title="15. Form Completion Reflection">
+        <img src="assets/lynx-wk1-slides/slide-11.png" alt="Listening: Dubai Palm Apartments - Reflection" />
+      </section>
+
+      <!-- SLIDE 16: SPEAKING PART 1 INTRO (CANVA PNG) -->
+      <section class="slide slide-image" data-title="16. Speaking: Part 1">
+        <img src="assets/lynx-wk1-slides/slide-12.png" alt="Speaking: Part 1" />
+      </section>
+
+      <!-- SLIDE 17: SPEAKING A-R-E FRAMEWORK (CANVA PNG) -->
+      <section class="slide slide-image" data-title="17. Speaking: A-R-E Framework">
+        <img src="assets/lynx-wk1-slides/slide-13.png" alt="Speaking: Introduction to A-R-E framework" />
+      </section>
+
+      <!-- SLIDE 18: SPEAKING A-R-E EXAMPLE (CANVA PNG) -->
+      <section class="slide slide-image" data-title="18. Speaking: A-R-E Example">
+        <img src="assets/lynx-wk1-slides/slide-14.png" alt="Speaking: A-R-E framework example" />
+      </section>
+
+      <!-- SLIDE 19: SPEAKING PART 1 PRACTICE (CANVA PNG) -->
+      <section class="slide slide-image" data-title="19. Speaking: Your Turn">
+        <img src="assets/lynx-wk1-slides/slide-15.png" alt="Speaking: Part 1 - Now, it's your turn!" />
+      </section>
+
+      <!-- SLIDE 20: WRAP-UP (CANVA PNG) -->
+      <section class="slide slide-image" data-title="20. Wrap-up">
+        <img src="assets/lynx-wk1-slides/slide-16.png" alt="Wrap-up" />
+      </section>
+
+      <!-- SLIDE 21: HOMEWORK (CANVA PNG) -->
+      <section class="slide slide-image" data-title="21. Homework">
+        <img src="assets/lynx-wk1-slides/slide-17.png" alt="Homework" />
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Wayground Full-Width Docked Footer -->
+  <div class="deck-nav">
+    <button onclick="changeSlide(-1)">⬅️ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 21</span>
+    <button onclick="changeSlide(1)">Next ➡️</button>
+  </div>
+
+  <!-- Answer Key Modal -->
+  <div class="modal-backdrop" id="ansModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Unit 1 Listening — Answer Key &amp; Reference</h2>
+        <button class="qz-btn-action" onclick="closeModal()">Close</button>
+      </div>
+      <h3>Student's Book: Dubai Palm Apartments (CD1 Track 3)</h3>
+      <p>1. <b>Leo Blucher</b> | 2. <b>Blumengasse</b> | 3. <b>4312 11057</b> | 4. <b>1st</b> | 5. <b>nine / 9 days</b> | 6. <b>two hundred / 200</b> | 7. <b>kitchen</b> | 8. <b>(the) sea</b> | 9. <b>quiet</b> | 10. <b>parking space / parking / space</b></p>
+      <h3>CD1 Track 1 &amp; Track 2 (Spelling &amp; Numbers)</h3>
+      <p><b>Track 1:</b> 1. Romney | 2. Cairns | 3. Bragg | 4. Jickell | 5. Fawcett | 6. 50 cents | 7. 0726 05791 | 8. 30 Lovers Road</p>
+      <p><b>Track 2:</b> 1. Bracken | 2. Gower | 3. Jeremy | 4. Pollard | 5. Vernon | 6. 17 | 7. 01950 674 236 | 8. 31st</p>
+    </div>
+  </div>
+
+  <script>
+    const VOCAB_CONTEXT_HTML = `
+      <h4>B1–B2 Travel &amp; Accommodation Context</h4>
+      <p class="tip-line">*tips: Hover highlighted phrases for Vietnamese meanings.</p>
+      <p>When travelling <span class="vocab-hover" data-meaning="đang đi nghỉ"><strong>on holiday</strong></span>, it is wise to <span class="vocab-hover" data-meaning="đặt trước"><strong>book in advance</strong></span> or <span class="vocab-hover" data-meaning="đặt chỗ trước"><strong>make a reservation</strong></span> so you can <span class="vocab-hover" data-meaning="làm thủ tục nhận phòng"><strong>check in</strong></span> smoothly and <span class="vocab-hover" data-meaning="làm thủ tục trả phòng"><strong>check out</strong></span> <span class="vocab-hover" data-meaning="đúng lịch trình"><strong>on schedule</strong></span>.</p>
+      <p>If you <span class="vocab-hover" data-meaning="khởi hành"><strong>set off</strong></span> early and <span class="vocab-hover" data-meaning="đi về hướng"><strong>head for</strong></span> a <span class="vocab-hover" data-meaning="điểm thu hút du khách"><strong>tourist attraction</strong></span>, you can <span class="vocab-hover" data-meaning="đi tham quan"><strong>go sightseeing</strong></span> <span class="vocab-hover" data-meaning="đi bộ"><strong>on foot</strong></span> without <span class="vocab-hover" data-meaning="lạc đường"><strong>losing your way</strong></span>.</p>
+      <p>Before you <span class="vocab-hover" data-meaning="đến thành phố hoặc quốc gia"><strong>arrive in</strong></span> a new city, check the <span class="vocab-hover" data-meaning="chi phí sinh hoạt"><strong>cost of living</strong></span> in each <span class="vocab-hover" data-meaning="khu dân cư"><strong>residential area</strong></span> to find an apartment <span class="vocab-hover" data-meaning="phù hợp với"><strong>suitable for</strong></span> your family and <span class="vocab-hover" data-meaning="ở gần"><strong>close to</strong></span> work.</p>
+    `;
+
+    const VOCAB_GLOSSARY_40_HTML = `
+      <h4>40 B1–B2 Vocabulary Items (Destination B1/B2)</h4>
+      <div class="glossary-item"><b>book in advance</b> (collocation): đặt trước</div>
+      <div class="glossary-item"><b>check in / check out</b> (phr. v.): nhận phòng / trả phòng</div>
+      <div class="glossary-item"><b>drop sb off / pick sb up</b> (phr. v.): cho xuống xe / đón ai đó</div>
+      <div class="glossary-item"><b>set off / head for / make for</b> (phr. v.): khởi hành / đi về hướng / di chuyển về phía</div>
+      <div class="glossary-item"><b>get around / pull in / turn round</b> (phr. v.): đi lại / tấp xe vào lề / quay đầu xe</div>
+      <div class="glossary-item"><b>on holiday / on schedule / on foot</b> (prep. phr.): đang đi nghỉ / đúng lịch / đi bộ</div>
+      <div class="glossary-item"><b>on the coast / on board</b> (prep. phr.): ở vùng duyên hải / trên tàu xe</div>
+      <div class="glossary-item"><b>see the sights / go sightseeing</b> (collocation): ngắm cảnh / đi tham quan</div>
+      <div class="glossary-item"><b>lose one's way / find one's way</b> (phr.): lạc đường / tìm đường đi</div>
+      <div class="glossary-item"><b>off the top of one's head</b> (idiom): nhớ ngay trong đầu</div>
+      <div class="glossary-item"><b>make a reservation</b> (collocation): đặt chỗ trước</div>
+      <div class="glossary-item"><b>day trip / package holiday</b> (n. phr.): chuyến đi trong ngày / kỳ nghỉ trọn gói</div>
+      <div class="glossary-item"><b>speed limit / tourist attraction</b> (n. phr.): giới hạn tốc độ / điểm thu hút du khách</div>
+      <div class="glossary-item"><b>residential area / native town</b> (n. phr.): khu dân cư / quê quán</div>
+      <div class="glossary-item"><b>cost of living</b> (n. phr.): chi phí sinh hoạt</div>
+      <div class="glossary-item"><b>short of money / short of time</b> (phr.): thiếu tiền / thiếu thời gian</div>
+      <div class="glossary-item"><b>keep up with / catch up with</b> (phr. v.): theo kịp tốc độ / đuổi kịp</div>
+      <div class="glossary-item"><b>provide sb with / suitable for</b> (pattern): cung cấp cho ai / phù hợp với</div>
+      <div class="glossary-item"><b>arrive at / arrive in</b> (pattern): đến địa điểm nhỏ / đến thành phố hoặc quốc gia</div>
+      <div class="glossary-item"><b>keen on / far from / close to</b> (pattern): yêu thích / cách xa / ở gần</div>
+    `;
+
+    const TRACK1_2_GUIDE_HTML = `
+      <h4>CD1 Track 1 &amp; Track 2 — Audio Reference</h4>
+      <p class="tip-line">*Listen to the two audio tracks and write down the exact spellings, phone numbers, prices, and dates.</p>
+      <p><b>Track 1 (Exercise 1):</b><br/>1–5: Surnames/Names (spelled out)<br/>6: Cost<br/>7: Telephone number<br/>8: Street address</p>
+      <p><b>Track 2 (Exercise 2):</b><br/>1–5: Names/Surnames (spelled out)<br/>6: Number<br/>7: Telephone number<br/>8: Ordinal date</p>
+    `;
+
+    const DUBAI_FORM_HTML = `
+      <h4>Dubai Palm Apartments</h4>
+      <p><em>Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</em></p>
+      <p>• Enquiry taken by: Amanda<br/>
+      • Name: <b>1</b> ....................<br/>
+      • Address: 37 <b>2</b> ...................., Vienna<br/>
+      • Telephone number: <b>3</b> ....................<br/>
+      • Number of people: four<br/>
+      • Starting date: <b>4</b> .................... January<br/>
+      • Length of stay: <b>5</b> ....................<br/>
+      • Price per day: maximum <b>6</b> .................... euros</p>
+      <p class="transcript-turn"><span class="spk">Other requirements:</span><br/>
+      • fully equipped <b>7</b> ....................<br/>
+      • view of <b>8</b> ....................<br/>
+      • air conditioning must be <b>9</b> ....................<br/>
+      • <b>10</b> .................... for car</p>
+    `;
+
+    const DUBAI_TRANSCRIPT_HTML = `
+      <h4>CD1 Track 3 — Transcript</h4>
+      <p class="tip-line">*Hover highlighted phrases for Vietnamese meanings.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> Dubai Palm Apartments, Amanda speaking. How can I help you?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> Oh hi, Amanda. I'm ringing to enquire about a <span class="vocab-hover" data-meaning="kỳ nghỉ"><strong>holiday</strong></span> apartment for the month after next.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> OK. Who am I speaking to, please?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> My name's Leo Blucher. Yes, it's B-L-U-C-H-E-R.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> Whereabouts in Vienna do you live?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> We live in Blumengasse. B-L-U-M-E-N-G-A-S-S-E.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> Now, can you give me your phone number?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> Yes, it's 4312 11057.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> When would you like it from? And how long would you like to stay?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> Ideally from the 1st of January... about nine days would be perfect.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> What would be your maximum price?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> 200 euros per day... one thing we'd really appreciate is a fully equipped kitchen... we'd really like to be able to see the sea... make sure air conditioning is as quiet as possible... we'll need to have a parking space.</p>
+    `;
+
+    const QUIZZES = {
+      vocabListening: {
+        title: 'Listening Unit 1 — B1–B2 Vocabulary',
+        tabs: [
+          { label: 'P1: Context', html: VOCAB_CONTEXT_HTML },
+          { label: 'P2: Glossary (40 Words)', html: VOCAB_GLOSSARY_40_HTML }
+        ],
+        items: [
+          {
+            type: 'match',
+            badge: 'Level 1 · Match',
+            step: 'Match Travel & Accommodation phrasal verbs with Vietnamese meanings:',
+            pairs: [
+              { left: 'book in advance', right: 'đặt trước' },
+              { left: 'check in', right: 'làm thủ tục nhận phòng' },
+              { left: 'set off', right: 'khởi hành' }
+            ],
+            question: 'Drag each Vietnamese meaning to its matching English phrase:'
+          },
+          {
+            type: 'match',
+            badge: 'Level 1 · Match',
+            step: 'Match City Life & Directions phrases with Vietnamese meanings:',
+            pairs: [
+              { left: 'cost of living', right: 'chi phí sinh hoạt' },
+              { left: 'residential area', right: 'khu dân cư' },
+              { left: 'on schedule', right: 'đúng lịch trình' }
+            ],
+            question: 'Drag each Vietnamese meaning to its matching English phrase:'
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · Multiple Choice',
+            step: 'Choose the correct preposition for "arrive":',
+            question: 'We will _____ London late tonight, and then _____ the hotel before midnight.',
+            options: ['arrive at / arrive in', 'arrive in / arrive at', 'arrive to / arrive on'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · Multiple Choice',
+            step: 'Choose the correct collocation:',
+            question: 'To get a cheaper room during peak season, travellers should _____ early.',
+            options: ['lose their way', 'make a reservation', 'turn round'],
+            answer: 1
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks',
+            step: 'Complete the prepositional phrase:',
+            question: 'The apartment is only five minutes from the station, so we can go there "on _____" .',
+            answer: 'foot'
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks',
+            step: 'Complete the word pattern meaning "near":',
+            question: 'Both of our jobs are in the city centre, so we want a flat "_____ to" work.',
+            answer: 'close'
+          }
+        ]
+      },
+
+      audioWarmup: {
+        title: 'CD1 Track 1 & Track 2 — Spelling & Numbers',
+        audioTracks: [
+          { label: 'CD1 Track 1', src: 'assets/audio/ComIELTS_B1_CD1_01.mp3' },
+          { label: 'CD1 Track 2', src: 'assets/audio/ComIELTS_B1_CD1_02.mp3' }
+        ],
+        tabs: [
+          { label: 'P1: Audio Guide', html: TRACK1_2_GUIDE_HTML },
+          { label: 'P2: Glossary (40 Words)', html: VOCAB_GLOSSARY_40_HTML }
+        ],
+        items: [
+          { type: 'fill', badge: 'Level 3 · Track 1 - Q1', step: 'Listen to Track 1, Item 1 (R-O-M-N-E-Y).', question: 'Write the spelled name: "1. _____"', answer: 'Romney' },
+          { type: 'fill', badge: 'Level 3 · Track 1 - Q2', step: 'Listen to Track 1, Item 2 (C-A-I-R-N-S).', question: 'Write the spelled name: "2. _____"', answer: 'Cairns' },
+          { type: 'fill', badge: 'Level 3 · Track 1 - Q3', step: 'Listen to Track 1, Item 3 (B-R-A-double G).', question: 'Write the spelled name: "3. _____"', answer: 'Bragg' },
+          { type: 'fill', badge: 'Level 3 · Track 1 - Q6', step: 'Listen to Track 1, Item 6 ("It costs...").', question: 'Write the price: "6. _____"', answers: ['50 cents', 'fifty cents'] },
+          { type: 'fill', badge: 'Level 3 · Track 1 - Q7', step: 'Listen to Track 1, Item 7 ("My telephone number is...").', question: 'Write the phone number: "7. _____"', answers: ['0726 05791', '072605791'] },
+          { type: 'fill', badge: 'Level 3 · Track 1 - Q8', step: 'Listen to Track 1, Item 8 (Address).', question: 'Write the address: "8. _____"', answer: '30 Lovers Road' },
+          { type: 'fill', badge: 'Level 3 · Track 2 - Q1', step: 'Listen to Track 2, Item 1 (B-R-A-C-K-E-N).', question: 'Write the spelled name: "1. _____"', answer: 'Bracken' },
+          { type: 'fill', badge: 'Level 3 · Track 2 - Q4', step: 'Listen to Track 2, Item 4 (P-O-double L-A-R-D).', question: 'Write the spelled name: "4. _____"', answer: 'Pollard' },
+          { type: 'fill', badge: 'Level 3 · Track 2 - Q7', step: 'Listen to Track 2, Item 7 (Telephone number).', question: 'Write the phone number: "7. _____"', answers: ['01950 674 236', '01950674236'] },
+          { type: 'fill', badge: 'Level 3 · Track 2 - Q8', step: 'Listen to Track 2, Item 8 (Date).', question: 'Write the ordinal date: "8. _____"', answers: ['31st', 'thirty-first'] }
+        ]
+      },
+
+      dubaiPalmCCQ: {
+        title: 'CCQ: Dubai Palm Apartments (Track 3)',
+        audioTracks: [
+          { label: 'CD1 Track 3', src: 'assets/audio/ComIELTS_B1_CD1_03.mp3' }
+        ],
+        tabs: [
+          { label: 'P1: Form', html: DUBAI_FORM_HTML },
+          { label: 'P2: Glossary', html: VOCAB_GLOSSARY_40_HTML },
+          { label: 'P3: Transcript', html: DUBAI_TRANSCRIPT_HTML }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 · True or False',
+            step: 'Step 1: Word Limit Check ("NO MORE THAN TWO WORDS AND/OR A NUMBER").',
+            question: 'If you write 3 words into blank 1, will your answer be marked correct?',
+            options: ['True', 'False'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 · Categorize',
+            step: 'Step 2: Identify Information Type for "Name: 1 ..........".',
+            question: 'What exact data must you listen for and write down?',
+            options: ['Tên riêng của người gọi', 'Tên một địa danh du lịch', 'Một con số chỉ số lượng người'],
+            answer: 0
+          },
+          {
+            type: 'match',
+            badge: 'Level 1 · Match',
+            step: 'Step 3: Match receptionist signalling questions with their target data.',
+            question: 'Drag each target purpose to its matching signalling question:',
+            pairs: [
+              { left: '"Can I have your name first, please?"', right: 'Bắt đầu đọc họ tên người thuê' },
+              { left: '"And what\'s your address?"', right: 'Bắt đầu đọc số nhà và tên đường' }
+            ]
+          }
+        ]
+      }
+    };
+
+    const SKILLS = {
+      dubaiPalmSkill: {
+        title: 'Dubai Palm Apartments (CD1 Track 3)',
+        badge: 'Form Completion',
+        typeBadge: 'Level 4 · Listening Task',
+        audioTracks: [
+          { label: 'CD1 Track 3', src: 'assets/audio/ComIELTS_B1_CD1_03.mp3' }
+        ],
+        tabs: [
+          { label: 'P1: Form', html: DUBAI_FORM_HTML },
+          { label: 'P2: Glossary', html: VOCAB_GLOSSARY_40_HTML },
+          { label: 'P3: Transcript', html: DUBAI_TRANSCRIPT_HTML }
+        ],
+        blanks: [
+          { answers: ['leo blucher'], display: 'Leo Blucher' },
+          { answers: ['blumengasse'], display: 'Blumengasse' },
+          { answers: ['4312 11057', '431211057'], display: '4312 11057' },
+          { answers: ['1st', '1', 'first'], display: '1st' },
+          { answers: ['nine days', '9 days', 'nine', '9'], display: 'nine days / 9 days' },
+          { answers: ['200', 'two hundred'], display: '200' },
+          { answers: ['kitchen'], display: 'kitchen' },
+          { answers: ['the sea', 'sea'], display: '(the) sea' },
+          { answers: ['quiet'], display: 'quiet' },
+          { answers: ['parking space', 'parking', 'space'], display: 'parking space' }
+        ],
+        formHtml: `
+          <h3>Dubai Palm Apartments</h3>
+          <p class="skill-form-note">Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</p>
+          <div class="skill-form-list">
+            <div class="skill-form-row">• Enquiry taken by: <b>Amanda</b></div>
+            <div class="skill-form-row">• Name: <b>1</b> <input type="text" class="inline-blank-input" data-blank="0" placeholder="1" /></div>
+            <div class="skill-form-row">• Address: 37 <b>2</b> <input type="text" class="inline-blank-input" data-blank="1" placeholder="2" />, Vienna</div>
+            <div class="skill-form-row">• Telephone number: <b>3</b> <input type="text" class="inline-blank-input" data-blank="2" placeholder="3" /></div>
+            <div class="skill-form-row">• Number of people: <b>four</b></div>
+            <div class="skill-form-row">• Starting date: <b>4</b> <input type="text" class="inline-blank-input" data-blank="3" placeholder="4" /> January</div>
+            <div class="skill-form-row">• Length of stay: <b>5</b> <input type="text" class="inline-blank-input" data-blank="4" placeholder="5" /></div>
+            <div class="skill-form-row">• Price per day: maximum <b>6</b> <input type="text" class="inline-blank-input" data-blank="5" placeholder="6" /> euros</div>
+            <div class="skill-subhead">Other requirements:</div>
+            <div class="skill-form-row">• fully equipped <b>7</b> <input type="text" class="inline-blank-input" data-blank="6" placeholder="7" /></div>
+            <div class="skill-form-row">• view of <b>8</b> <input type="text" class="inline-blank-input" data-blank="7" placeholder="8" /></div>
+            <div class="skill-form-row">• air conditioning must be <b>9</b> <input type="text" class="inline-blank-input" data-blank="8" placeholder="9" /></div>
+            <div class="skill-form-row">• <b>10</b> <input type="text" class="inline-blank-input" data-blank="9" placeholder="10" /> for car</div>
+          </div>
+        `
+      }
+    };
+
+    /* Global Hover Vocab State */
+    let hoverVocabEnabled = true;
+
+    function toggleHoverVocab() {
+      hoverVocabEnabled = !hoverVocabEnabled;
+      document.body.classList.toggle('hover-vocab-off', !hoverVocabEnabled);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', hoverVocabEnabled);
+        btn.textContent = hoverVocabEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!hoverVocabEnabled && vocabTooltip) vocabTooltip.classList.remove('visible');
+    }
+
+    /* Quiz Engine */
+    const quizStates = {};
+    let activeChipEl = null;
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz').forEach((section) => {
+        const qid = section.dataset.quizId;
+        quizStates[qid] = { qIndex: 0, tabIndex: 0, score: 0, checked: {} };
+        renderQuiz(section, qid, QUIZZES[qid]);
+      });
+    }
+
+    function renderQuiz(section, qid, data) {
+      const state = quizStates[qid];
+      const item = data.items[state.qIndex];
+      const total = data.items.length;
+
+      let contentWrap = section.querySelector('.quiz-content');
+      if (!contentWrap) {
+        contentWrap = document.createElement('div');
+        contentWrap.className = 'quiz-content';
+        section.appendChild(contentWrap);
+        const audioDockHtml = data.audioTracks ? `
+          <div class="qz-audio-dock">
+            ${data.audioTracks.map((tr) => `
+              <div class="qz-audio-row">
+                <span class="qz-audio-label">🔊 ${tr.label}</span>
+                <audio controls preload="metadata" src="${tr.src}"></audio>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+        contentWrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-${qid}"></span>
+              <span class="qz-type-badge" id="type-${qid}"></span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="prev-${qid}" title="Previous question" onclick="stepQuiz('${qid}', -1)">⬅️</button>
+              <div class="qz-title-pill">${data.title}</div>
+              <button class="qz-nav-arrow" id="next-${qid}" title="Next question" onclick="stepQuiz('${qid}', 1)">➡️</button>
+            </div>
+            <div class="qz-topbar-right">
+              <button class="qz-hover-toggle is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-${qid}"></div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs" id="tabs-${qid}"></div>
+              ${audioDockHtml}
+              <div class="qz-pane-body" id="pane-body-${qid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-${qid}"></div>
+                <div class="qz-q-step" id="qstep-${qid}"></div>
+                <div class="qz-q-text" id="qtext-${qid}"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-${qid}"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+            <div></div>
+          </div>
+        `;
+      }
+
+      document.getElementById(`badge-${qid}`).textContent = `${state.qIndex + 1}/${total}`;
+      document.getElementById(`type-${qid}`).textContent = item.badge;
+      document.getElementById(`score-${qid}`).textContent = `Score: ${state.score}/${total}`;
+      document.getElementById(`tabs-${qid}`).innerHTML = data.tabs.map((t, idx) => `<button class="qz-tab ${idx === state.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>`).join('');
+      document.getElementById(`pane-body-${qid}`).innerHTML = data.tabs[state.tabIndex].html;
+      document.getElementById(`qcounter-${qid}`).textContent = `Question ${state.qIndex + 1} of ${total}`;
+      document.getElementById(`qstep-${qid}`).textContent = item.step;
+      document.getElementById(`qtext-${qid}`).textContent = item.question;
+      document.getElementById(`ans-area-${qid}`).innerHTML = `${renderQuestionBody(qid, item)}<div class="qz-feedback" id="fb-${qid}"></div>`;
+      document.getElementById(`prev-${qid}`).disabled = state.qIndex === 0;
+      document.getElementById(`next-${qid}`).disabled = state.qIndex === total - 1;
+
+      bindQuestionEvents(qid, state.qIndex, item);
+    }
+
+    function renderQuestionBody(qid, item) {
+      if (item.type === 'mcq') {
+        return `<div class="qz-options-stack">${item.options.map((opt, i) => `<button class="qz-opt-btn tone-${i % 4}" data-opt="${i}"><span class="opt-num">${i + 1}</span><span>${opt}</span></button>`).join('')}</div>`;
+      }
+      if (item.type === 'fill') {
+        const quotedMatch = item.question.match(/"([^"]+)"/);
+        const sentence = quotedMatch ? quotedMatch[1] : item.question;
+        const sampleAns = item.answers ? item.answers[0] : item.answer;
+        const widthPx = Math.max(170, sampleAns.length * 16 + 44);
+        const inlineHtml = sentence.replace(
+          /\[\s*_{3,}\s*\]|_{3,}/,
+          `<input type="text" class="inline-blank-input" id="fill-${qid}" style="width:${widthPx}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkFill('${qid}')" />`
+        );
+        return `<div class="inline-fill-box">${inlineHtml}</div><button class="qz-btn-action" style="align-self:flex-start;" onclick="checkFill('${qid}')">Check Answer</button>`;
+      }
+      if (item.type === 'match') {
+        const shuffled = [...item.pairs.map((p) => p.right)].sort(() => 0.5 - Math.random());
+        return `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:10px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onMatchDragStart(event, '${qid}', ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkMatch('${qid}')">Check Matches</button>
+        `;
+      }
+      return '';
+    }
+
+    function bindQuestionEvents(qid, idx, item) {
+      activeChipEl = null;
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (!area) return;
+      if (item.type === 'mcq') {
+        area.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.opt);
+            area.querySelectorAll('[data-opt]').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === item.answer) {
+              btn.classList.add('is-correct');
+              markCorrect(qid, idx, 'Correct!');
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+              showFeedback(qid, false, `Incorrect. Correct answer: ${item.options[item.answer]}`);
+            }
+          });
+        });
+      }
+    }
+
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach((c) => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+    function onMatchDragStart(e, qid, chipIdx) { e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'match', qid, chipIdx })); }
+    function onSlotDragOver(e, slotEl) { e.preventDefault(); slotEl.classList.add('drag-over'); }
+    function onSlotDragLeave(slotEl) { slotEl.classList.remove('drag-over'); }
+    function onSlotDrop(e, qid, slotIdx, slotEl) {
+      e.preventDefault(); slotEl.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (payload.kind !== 'match' || payload.qid !== qid) return;
+        const chip = document.querySelector(`#bank-${qid} [data-chip-idx="${payload.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) { activeChipEl = chip; assignSlot(qid, slotIdx); }
+      } catch (_) {}
+    }
+    function assignSlot(qid, slotIdx) {
+      const slot = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip; delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      const val = activeChipEl.dataset.val;
+      slot.textContent = val; slot.dataset.val = val; slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip'); activeChipEl.classList.add('used'); activeChipEl = null;
+    }
+
+    function checkFill(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const input = document.getElementById(`fill-${qid}`);
+      const val = input.value.trim().toLowerCase();
+      const validList = (item.answers || [item.answer]).map((a) => a.toLowerCase());
+      input.classList.remove('is-correct', 'is-wrong');
+      if (validList.includes(val)) {
+        input.classList.add('is-correct');
+        markCorrect(qid, state.qIndex, `Correct! "${input.value.trim()}"`);
+      } else {
+        input.classList.add('is-wrong');
+        showFeedback(qid, false, `Expected answer: "${validList.join(' / ')}"`);
+      }
+    }
+
+    function checkMatch(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      let allOk = true;
+      item.pairs.forEach((p, i) => {
+        const slot = area.querySelector(`[data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) slot.classList.add('is-correct');
+        else { slot.classList.add('is-wrong'); allOk = false; }
+      });
+      if (allOk) markCorrect(qid, state.qIndex, 'All matches correct!');
+      else showFeedback(qid, false, 'Some matches are incorrect.');
+    }
+
+    function showQuizAnswer(qid) {
+      const item = QUIZZES[qid].items[quizStates[qid].qIndex];
+      if (item.type === 'mcq') showFeedback(qid, true, `Answer: ${item.options[item.answer]}`);
+      else if (item.type === 'fill') showFeedback(qid, true, `Answer: ${(item.answers || [item.answer]).join(' / ')}`);
+      else if (item.type === 'match') showFeedback(qid, true, item.pairs.map((p) => `${p.left} → ${p.right}`).join(' | '));
+    }
+
+    function markCorrect(qid, qIdx, msg) {
+      const state = quizStates[qid];
+      if (!state.checked[qIdx]) {
+        state.checked[qIdx] = true; state.score += 1;
+        const scoreEl = document.querySelector(`.slide-quiz[data-quiz-id="${qid}"] .qz-score-pill`);
+        if (scoreEl) scoreEl.textContent = `Score: ${state.score}/${QUIZZES[qid].items.length}`;
+      }
+      showFeedback(qid, true, msg);
+    }
+
+    function showFeedback(qid, ok, msg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      if (!fb) return;
+      fb.className = `qz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.textContent = msg;
+    }
+
+    function switchQuizTab(qid, tabIdx) {
+      quizStates[qid].tabIndex = tabIdx;
+      const data = QUIZZES[qid];
+      document.getElementById(`tabs-${qid}`).innerHTML = data.tabs.map((t, idx) => `<button class="qz-tab ${idx === tabIdx ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>`).join('');
+      document.getElementById(`pane-body-${qid}`).innerHTML = data.tabs[tabIdx].html;
+    }
+
+    function stepQuiz(qid, delta) {
+      const data = QUIZZES[qid];
+      const next = quizStates[qid].qIndex + delta;
+      if (next >= 0 && next < data.items.length) {
+        quizStates[qid].qIndex = next;
+        renderQuiz(document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`), qid, data);
+      }
+    }
+
+    /* Skill Practice Engine */
+    const skillStates = {};
+
+    function initSkills() {
+      document.querySelectorAll('.slide-skill').forEach((section) => {
+        const sid = section.dataset.skillId;
+        const data = SKILLS[sid];
+        skillStates[sid] = { tabIndex: 0 };
+        const audioDockHtml = data.audioTracks ? `
+          <div class="qz-audio-dock">
+            ${data.audioTracks.map((tr) => `
+              <div class="qz-audio-row">
+                <span class="qz-audio-label">🔊 ${tr.label}</span>
+                <audio controls preload="metadata" src="${tr.src}"></audio>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+        const contentWrap = document.createElement('div');
+        contentWrap.className = 'quiz-content';
+        contentWrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge">${data.badge}</span>
+              <span class="qz-type-badge">${data.typeBadge}</span>
+            </div>
+            <div class="qz-title-pill">${data.title}</div>
+            <div class="qz-topbar-right">
+              <button class="qz-hover-toggle is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="skill-score-${sid}">Score: 0/${data.blanks.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs" id="skill-tabs-${sid}"></div>
+              ${audioDockHtml}
+              <div class="qz-pane-body" id="skill-pane-${sid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="skill-form-card" id="skill-form-${sid}">
+                ${data.formHtml}
+                <div class="qz-feedback" id="skill-fb-${sid}"></div>
+              </div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:12px;">
+              <button class="qz-btn-action" onclick="checkSkillForm('${sid}')">Check Answers</button>
+              <button class="qz-btn-action secondary" onclick="showSkillAnswers('${sid}')">👁 Show Answers</button>
+              <button class="qz-btn-action secondary" onclick="resetSkillForm('${sid}')">🔄 Reset</button>
+            </div>
+            <div></div>
+          </div>
+        `;
+        section.appendChild(contentWrap);
+        renderSkillTab(sid, 0);
+        section.querySelectorAll('.inline-blank-input').forEach((inp) => {
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkSkillForm(sid); });
+        });
+      });
+    }
+
+    function renderSkillTab(sid, tabIdx) {
+      const data = SKILLS[sid];
+      skillStates[sid].tabIndex = tabIdx;
+      document.getElementById(`skill-tabs-${sid}`).innerHTML = data.tabs.map((t, idx) => `<button class="qz-tab ${idx === tabIdx ? 'active' : ''}" onclick="renderSkillTab('${sid}', ${idx})">${t.label}</button>`).join('');
+      document.getElementById(`skill-pane-${sid}`).innerHTML = data.tabs[tabIdx].html;
+    }
+
+    function checkSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      let correct = 0;
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        const val = inp.value.trim().toLowerCase();
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (b.answers.includes(val)) {
+          inp.classList.add('is-correct');
+          correct += 1;
+        } else {
+          inp.classList.add('is-wrong');
+        }
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${correct}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = `qz-feedback show ${correct === data.blanks.length ? 'ok' : 'err'}`;
+      fb.textContent = correct === data.blanks.length
+        ? `All ${data.blanks.length} blanks correct!`
+        : `${correct}/${data.blanks.length} correct. Check the highlighted blanks or click Show Answers.`;
+    }
+
+    function showSkillAnswers(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        inp.value = b.display;
+        inp.classList.remove('is-wrong');
+        inp.classList.add('is-correct');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${data.blanks.length}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback show ok';
+      fb.textContent = 'All model answers displayed.';
+    }
+
+    function resetSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      form.querySelectorAll('.inline-blank-input').forEach((inp) => {
+        inp.value = '';
+        inp.classList.remove('is-correct', 'is-wrong');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: 0/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback';
+      fb.textContent = '';
+    }
+
+    /* Navigation & 1920x1080 Viewport Scaling */
+    const slides = [...document.querySelectorAll('.slide')];
+    let currentSlide = 0;
+    const selector = document.getElementById('slideSelector');
+    slides.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx; opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      selector.appendChild(opt);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      selector.value = currentSlide;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+    function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    function scaleStage() {
+      const vp = document.getElementById('deckViewport');
+      const stage = document.getElementById('stage');
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function openModal() { document.getElementById('ansModal').classList.add('open'); }
+    function closeModal() { document.getElementById('ansModal').classList.remove('open'); }
+
+    window.addEventListener('resize', scaleStage);
+    scaleStage();
+    initQuizzes();
+    initSkills();
+
+    /* Hover Vocab Tooltip */
+    const vocabTooltip = document.createElement('div');
+    vocabTooltip.className = 'vocab-tooltip';
+    document.body.appendChild(vocabTooltip);
+
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      let left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = `${left}px`;
+      vocabTooltip.style.top = `${top}px`;
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
